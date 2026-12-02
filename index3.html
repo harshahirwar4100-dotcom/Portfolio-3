@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | Portfolio</title>
+
+  <!-- Fonts: Poppins (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons: Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Apply saved theme immediately to avoid a white flash on load -->
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a href="#home" class="logo">Your<span>Name</span></a>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO / HOME -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Your Name</h1>
+      <h2>Aspiring Web Developer</h2>
+      <p class="lead">I build clean, simple and useful websites.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Get in touch</a>
+        <a href="#about" class="btn btn-outline">Learn more</a>
+      </div>
+      <div class="socials">
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+    <!-- Replace profile.svg with your own photo, e.g. profile.jpg -->
+    <img src="profile.svg" alt="Portrait of Your Name" class="profile-img">
+  </section>
+
+  <!-- ABOUT ME -->
+  <section id="about" class="section">
+    <h2 class="section-title">About Me</h2>
+    <p class="about-text">
+      Write 3–4 sentences about yourself here: who you are, what you study or
+      work on, what you enjoy building, and what you want to learn next.
+    </p>
+    <div class="info-grid">
+      <div class="info-card"><i class="fa-solid fa-graduation-cap"></i><h3>Education</h3><p>Your course / college</p></div>
+      <div class="info-card"><i class="fa-solid fa-location-dot"></i><h3>Location</h3><p>Your city, India</p></div>
+      <div class="info-card"><i class="fa-solid fa-lightbulb"></i><h3>Interests</h3><p>Web design, coding</p></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section alt">
+    <h2 class="section-title">Skills</h2>
+    <ul class="skills-grid">
+      <li><i class="fa-brands fa-html5"></i>HTML</li>
+      <li><i class="fa-brands fa-css3-alt"></i>CSS</li>
+      <li><i class="fa-brands fa-js"></i>JavaScript</li>
+      <li><i class="fa-brands fa-git-alt"></i>Git &amp; GitHub</li>
+      <li><i class="fa-solid fa-puzzle-piece"></i>Problem Solving</li>
+      <li><i class="fa-solid fa-comments"></i>Communication</li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2 class="section-title">Contact</h2>
+    <p class="about-text">Want to work together or just say hi?</p>
+    <div class="contact-wrap">
+      <ul class="contact-list">
+        <li><i class="fa-solid fa-envelope"></i><a href="mailto:you@example.com">you@example.com</a></li>
+        <li><i class="fa-brands fa-linkedin"></i><a href="#">linkedin.com/in/yourname</a></li>
+        <li><i class="fa-brands fa-github"></i><a href="#">github.com/yourname</a></li>
+      </ul>
+
+      <!-- novalidate: we validate with our own JavaScript for friendlier messages -->
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message..."></textarea>
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+        <p class="form-success" id="form-success" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Your Name. All rights reserved.</p>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
